@@ -27,3 +27,22 @@ async function getWeather(city) {
   const url = `${BASE_URL}?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=${UNITS}`;
   return fetchData(url);
 }
+
+// Fungsi Utama
+(async function main() {
+  console.log('==== Weather App ====');
+  console.log('Ketik Nama Kota untuk melihat cuaca atau exit untuk keluar dari program');
+
+  while (true) {
+    const city = prompt('Kota : ').trim();
+    if (!city || city.toLowerCase() === 'exit') break;
+
+    try {
+      const data = await getWeather(city);
+      console.log(data);
+      //   console.log(`Cuaca di ${data.name}`);
+    } catch (err) {
+      console.error('Error : ' + err.message);
+    }
+  }
+})();
