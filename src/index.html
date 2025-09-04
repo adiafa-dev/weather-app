@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- konfigurasi API -->
+    <meta name="API_KEY" content="f05b493cf091af7960a1867442d23ebe" />
+    <meta name="BASE_URL" content="https://api.openweathermap.org/data/2.5/weather" />
+    <!-- konfigurasi API -->
+
+    <title>Weather App</title>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Weather App</h1>
+      <p>Cari Cuaca berdasarkan nama kota</p>
+
+      <form id="searchForm" action="">
+        <input id="cityInput" type="text" placeholder="Masukkan Nama Kota ..." required />
+        <select name="" id="unitSelect" title="Satuan Suhu">
+          <option value="metric" selected>°C</option>
+          <option value="metric">°F</option>
+        </select>
+        <button id="btnSubmit" type="submit">Lihat Cuaca</button>
+      </form>
+
+      <div id="status" class="loading" hidden>Memuat ...</div>
+      <div id="error" class="error">Error ...</div>
+
+      <section id="result" class="card" hidden>
+        <div class="">
+          <div>
+            <div class="city" id="cityName">-</div>
+            <div id="countryLine" class="">-</div>
+          </div>
+          <img src="" alt="ikon cuaca" id="wxIcon" class="icon" />
+        </div>
+
+        <div class="">
+          <div id="tempNow" class="temp">--</div>
+          <div id="descLine" class="">--</div>
+        </div>
+
+        <div class="">
+          <div class="kv">
+            <b>Terasa <span id="feels">--</span></b>
+          </div>
+          <div class="kv">
+            <b>Rentang <span id="range">--</span></b>
+          </div>
+          <div class="kv">
+            <b>Angin <span id="wind">--</span></b>
+          </div>
+          <div class="kv">
+            <b>Kelembapan <span id="humid">--</span></b>
+          </div>
+          <div class="kv">
+            <b>Tekanan <span id="press">--</span></b>
+          </div>
+          <div class="kv">
+            <b>Matahari <span id="sun">--</span></b>
+          </div>
+        </div>
+      </section>
+
+      <div class="">Tips : Gunakan Bahasa Indonesia</div>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
